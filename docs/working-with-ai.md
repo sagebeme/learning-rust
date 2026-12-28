@@ -1,12 +1,12 @@
 # Learning with AI tools
 
-An AI tool can write most of this course's tasks in seconds. That makes it a good tutor and a bad substitute: on TWA you'll have to explain your code to a reviewer, and find the bug when it's wrong. You don't need any AI tool to finish this course, and you never need to pay for one.
+An AI tool can write code for this course's tasks faster than you can. That makes it a good tutor and a bad substitute: on TWA you'll have to explain your code to a reviewer, and find the bug when it's wrong. You don't need any AI tool to finish this course, and you never need to pay for one.
 
 **The short version:** try first, ask for hints, never paste secrets or client data, and keep nothing you can't explain.
 
 ## Why try by yourself first
 
-Anthropic, the company that makes Claude, [tested this](https://www.anthropic.com/research/AI-assistance-coding-skills) with 52 mostly junior developers. Each did a small job with a Python library they didn't know, half with an AI assistant and half without. In a quiz straight afterwards, the AI group averaged 50% and the group that coded by hand averaged 67%. The biggest gap was in finding bugs.
+Anthropic, the company that makes Claude, [tested this](https://www.anthropic.com/research/AI-assistance-coding-skills) with 52 mostly junior developers. Each did a small job with a Python library they didn't know, one group with an AI assistant and one without. In a quiz straight afterwards, the AI group averaged 50% and the group that coded by hand averaged 67%. The biggest gap was in finding bugs.
 
 How people used the AI mattered too. Those who leaned on it to write or fix their code averaged under 40%. Those who asked it to explain things averaged 65% or more.
 
