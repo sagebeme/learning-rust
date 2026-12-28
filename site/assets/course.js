@@ -48,6 +48,10 @@ window.RS_COURSE = {
     {
       "path": "docs/week-1-tauri.md",
       "title": "Week 1: the client app is Tauri"
+    },
+    {
+      "path": "docs/working-with-ai.md",
+      "title": "Learning with AI tools"
     }
   ],
   "projects": [

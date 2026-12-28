@@ -69,9 +69,9 @@ Then write three more decision records, using [docs/decisions/](../docs/decision
 - **0003: offline sync.** Which data each device keeps, how changes get back to the server, and what wins when two stations disagree. (Hint: the server, using the "never go backwards" rule from 0x0B task 1.)
 - **0004: alert providers.** Which SMS, WhatsApp, email and push services, what they cost per message, and what happens when one is down.
 
-## Part 3: review five pull requests
+## Part 3: review six pull requests
 
-Open [`review/README.md`](review/README.md): five realistic PRs, one per area of TWA. Give yourself 15 minutes each, as on a real working day. Write the comments you'd post, then compare with `review/ANSWERS.md`.
+Open [`review/README.md`](review/README.md): six realistic PRs: one for each of five areas of TWA, and one its author made with an AI tool. Give yourself 15 minutes each, as on a real working day. Write the comments you'd post, then compare with `review/ANSWERS.md`.
 
 ## Part 4: the client meeting
 
@@ -85,7 +85,7 @@ Use [docs/client-meetings.md](../docs/client-meetings.md) to prepare and run a 3
 
 - `cargo test -p architecture-clients` passes, and clippy is clean
 - TWA's architecture page and decision records 0001–0004 are written
-- Your five reviews are done, and you've compared them with the answer key
+- Your six reviews are done, and you've compared them with the answer key
 - You've given the demo, and your mentor would trust you in front of the client
 
 ## When you're stuck

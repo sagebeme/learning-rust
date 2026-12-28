@@ -39,4 +39,6 @@ Approve when there are no blockers left, even if nits remain. Re-review quickly 
 
 ## Reviewing with AI
 
-AI tools can be useful reviewers, for summarising a large diff or spotting a missed error path. But you're accountable for the review. Never paste a comment you couldn't defend yourself, and never send real staff data or secrets to an outside tool.
+AI tools can be useful reviewers, for summarising a large diff or spotting a missed error path. But you're accountable for the review. Never paste a comment you couldn't defend yourself, and never send real staff data or secrets to an outside tool ([what never to paste](working-with-ai.md#what-never-to-paste)).
+
+Reviewing code that an AI *wrote* is the same job, and its author is still the person who opened the PR. Compare every claim in the description with the diff, then use the list in [Check its work](working-with-ai.md#check-its-work).
