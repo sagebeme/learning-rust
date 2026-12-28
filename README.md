@@ -118,7 +118,7 @@ It runs each project's tests and clippy, without changing your code, and lists e
 | 5 | [0x0A tauri-core](0x0A-tauri-core) | The engine inside a Tauri app: commands, shared state, errors the screens can show, input checks, permissions, the gap check as a command |
 | 6 | [0x0B databases](0x0B-databases) | Schema design, Postgres with sqlx, database errors, upserts, transactions, feeding the engine from the database |
 | 7 | [0x0C async-backend](0x0C-async-backend) · [0x0D jobs-alerts](0x0D-jobs-alerts) | Async Rust, an Axum server with auth that runs the engine. The daily alert job: from the engine to planned alerts, sending once, retries, Nairobi time |
-| 8 | [0x0E architecture-clients](0x0E-architecture-clients) | Architecture rules as tests, decision records, five full code reviews, the client demo |
+| 8 | [0x0E architecture-clients](0x0E-architecture-clients) | Architecture rules as tests, decision records, six full code reviews, the client demo |
 
 ## Each week, three kinds of work
 

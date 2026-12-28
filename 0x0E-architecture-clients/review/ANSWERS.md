@@ -33,6 +33,17 @@
 - **Blocker: duplicates.** Supervisor copies bypass the sent-log, so every run re-sends them, and a supervisor with 30 staff gets 30 texts a day.
 - **Should fix: errors swallowed with `.ok()`, and copies sent as SMS regardless of the supervisor's channel.** Plan supervisor alerts with the same planner (a digest per supervisor per day is kinder and cheaper), through the same idempotent run.
 
+## PR 6 — offline sync, made with an AI tool
+
+- **Blocker: it loses training records.** `pop_front` takes the record out of the queue *before* the upload. After three failures the loop moves on, and the record is gone, though the description says it stays in the queue. The old code was safe: it looked with `front`, and removed the record only after the upload worked. Go back to that order, and add the retry around the upload.
+- **Blocker: the error is swallowed.** A failed upload is printed with `eprintln!`, then the function returns `Ok(sent)`. With the server down, the app gets `Ok(0)` and can't tell the user that nothing was sent. The old code passed the error on with `?`. After the last attempt, return it: `return Err(error)`.
+- **Blocker: an engine rule changed, and nobody asked for it.** `today <= valid_until` became `valid_until > today`, so a certificate stops counting *on* its last day, a day early, and someone is taken off shift who shouldn't be. The comment saying the client agreed the rule was deleted too. The description says "No other behaviour changes". Take this file out of the PR. If the rule should change, that's a separate PR with the client's decision behind it, and it needs a test for the last day.
+- **Should fix: one test checks almost nothing.** `keeps_records_when_the_server_is_down` never looks at the queue. It only asserts `is_ok()`, which passes *because* the error is swallowed. Assert what the name promises: the result is an error, and both records are still in the queue. That test fails on this code, which is how you know it's worth having.
+- **Should fix: the wait doesn't grow.** The description says "waiting longer after each failure", but `RETRY_DELAY` is always 2 seconds. It also waits after the last attempt, when there's nothing left to wait for. Double the delay each time, as in [0x0D task 2](../../0x0D-jobs-alerts/README.md#2-retry-with-backoff-t02_retryrs), or correct the description.
+- **Good: `retries_until_the_server_answers` is a real test.** It counts the attempts, so it fails if someone removes the retry, and the paused clock means it doesn't really wait. Tell the author to write the other test like this one.
+
+**Who answers for it?** The person who opened the PR, not the tool. "The AI wrote that part" doesn't answer a review comment. Review it as you would anyone's code: compare each sentence of the description with the diff, and ask the author to explain any line they can't account for.
+
 ## How the answers were ordered
 
 Every PR has at least one blocker, and none of them is about style. In a real week of reviews, most of your value is in the first two bullets of each list. Spend your time there, and mark style points as nits or leave them for a formatter.
