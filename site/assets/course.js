@@ -30,6 +30,10 @@ window.RS_COURSE = {
       "title": "0004. Alert providers"
     },
     {
+      "path": "docs/decisions/example-one-server-or-several.md",
+      "title": "Example: one server for TWA, or several?"
+    },
+    {
       "path": "docs/glossary.md",
       "title": "Glossary"
     },

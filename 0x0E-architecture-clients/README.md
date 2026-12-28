@@ -61,6 +61,8 @@ A small reader for `Cargo.toml` that finds the package name and its internal dep
 
 Copy [docs/templates/architecture.md](../docs/templates/architecture.md) to your notes and fill it in for TWA: the pieces, how data flows from a training record to an SMS, where each rule is enforced, and what happens when a station is offline.
 
+One question comes up on every project: should the server be one program (a *monolith*) or several small ones that talk over a network (*microservices*)? Splitting TWA into crates doesn't answer it, because the crates still build into one server. Read [the example record](../docs/decisions/example-one-server-or-several.md): it answers the question for TWA, and shows what a filled-in record looks like.
+
 Then write three more decision records, using [docs/decisions/](../docs/decisions/) as a starting point:
 
 - **0002: database and hosting.** Supabase-hosted Postgres? Where do backups go? What happens to staff data, under Kenya's Data Protection Act?
