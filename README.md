@@ -150,6 +150,7 @@ Every push to `main` redeploys it.
 - [Resources](docs/resources.md): every book, tutorial and documentation page the course uses, by topic, with links
 - [Glossary](docs/glossary.md): TWA words, Rust words and working words, in plain language
 - [How to review a pull request](docs/code-review-guide.md)
+- [Learning with AI tools](docs/working-with-ai.md): questions that teach you, which tools are free, what never to paste, and how to check AI-written code
 - [Client meetings: turning requirements into rules](docs/client-meetings.md)
 - [Decision records](docs/decisions/) and the [architecture page template](docs/templates/architecture.md)
 
@@ -157,6 +158,7 @@ Every push to `main` redeploys it.
 
 - **Read the compiler error before searching for it.** Rust's errors usually say exactly what's wrong and often suggest the fix. `rustc --explain E0382` gives the long version of any error code.
 - **Use AI to explain, not to write.** Ask it what an error means, or why the borrow checker objects. Don't paste in code you couldn't explain line by line to your reviewer.
+  [Learning with AI tools](docs/working-with-ai.md) shows how to ask.
 - **Look at `solution/` last.** If you do, close it and write your own version from memory.
 - **Never run `cargo xtask apply-solutions`.** It's for CI, and it overwrites your `src/` with the reference solutions. To see the solutions pass without touching your work, run `cargo xtask verify-solutions`: it checks them in a copy under `target/`.
 
