@@ -78,6 +78,45 @@ In C you'd link nodes with pointers. In Rust, store the graph in a map: qualific
 
 The TWA engine needs exactly this to reject a catalogue where DG requires FIRE and FIRE requires DG.
 
+## Measure before you trade
+
+Every row in the table above costs something, and so does `clone()`. Is it a cost you'd notice? Don't guess. Time it, with a size your program will really see. Put this in `src/main.rs` of a new project (`cargo new timing`):
+
+```rust
+use std::hint::black_box;
+use std::time::Instant;
+
+fn has_cloning(codes: &[String], code: &str) -> bool {
+    codes.to_vec().contains(&code.to_string())
+}
+
+fn has_borrowing(codes: &[String], code: &str) -> bool {
+    codes.iter().any(|c| c == code)
+}
+
+fn main() {
+    let codes: Vec<String> = (0..200).map(|n| format!("CODE-{n}")).collect();
+    for (name, check) in [
+        ("cloning", has_cloning as fn(&[String], &str) -> bool),
+        ("borrowing", has_borrowing),
+    ] {
+        let start = Instant::now();
+        for _ in 0..1_000 {
+            black_box(check(black_box(&codes), black_box("CODE-199")));
+        }
+        println!("{name}: {:?}", start.elapsed());
+    }
+}
+```
+
+Run it with `cargo run --release`. A plain `cargo run` isn't optimised, so its times tell you little. `black_box` stops the compiler from skipping work whose result nobody uses.
+
+On the laptop this was written on, 1,000 lookups took 45 to 75 ms with the clone and 2 to 6 ms without. So for one lookup when somebody clicks a button, the clone costs about 0.06 ms and nobody will ever notice. In a nightly scan that does it for every person and every qualification, it adds up. The same line can be fine in one place and a problem in the other.
+
+**Use your own numbers.** In 2025 the game Helldivers 2 took up about 154 GB on a PC, because [files were stored several times](https://steamcommunity.com/games/553850/announcements/detail/543369627969783287) to help old hard disks. The makers expected loading to be up to 10 times slower without the copies, going by industry figures. When they [measured their own game](https://steamcommunity.com/games/553850/announcements/detail/491583942944621372), it was a few seconds, and the game went down to about 23 GB.
+
+When you do add an `Rc`, a lock or a cache for speed, leave a comment: what it costs, what you measured, and what would make it pointless. Keep that in mind for the review below, where nobody measured anything.
+
 ## Review it
 
 Open [`review/README.md`](review/README.md): a PR that reaches for `clone`, `Rc<RefCell>` and `Mutex` where it doesn't need them.
